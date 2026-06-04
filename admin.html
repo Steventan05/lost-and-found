@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin · Lost & Found</title>
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap)" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app admin">
+  <aside class="sidebar">
+    <div class="logo logo--sidebar">Lost<span class="amp">N</span>Found</div>
+    <nav class="sidenav">
+      <a class="sidenav__link sidenav__link--active" href="admin.html">Admin Dashboard</a>
+      <a class="sidenav__link" href="index.html">Public Dashboard</a>
+    </nav>
+    <div class="sidebar__footer">Admin only</div>
+  </aside>
+
+  <div class="admin__main">
+    <header class="admin__topbar">
+      <h1 class="h1">Dashboard</h1>
+      <div class="admin__actions">
+        <button id="exportBtn" class="btn btn--ghost">Export JSON</button>
+        <button id="clearBtn" class="btn btn--ghost">Clear All</button>
+      </div>
+    </header>
+
+    <main class="admin__content">
+      <section class="panel">
+        <h2 class="h2">Add / Edit Item</h2>
+        <form id="itemForm" class="form" autocomplete="off">
+          <div class="form__row">
+            <div class="field">
+              <label class="label" for="itemName">Item name</label>
+              <input id="itemName" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label class="label" for="itemCategory">Category</label>
+              <select id="itemCategory" class="select" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Documents">Documents</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="dateFound">Date found</label>
+              <input id="dateFound" class="input" type="date" required />
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field field--wide">
+              <label class="label" for="locationFound">Location</label>
+              <input id="locationFound" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label class="label" for="status">Status</label>
+              <select id="status" class="select" required>
+                <option value="Available">Available</option>
+                <option value="Claimed">Claimed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field field--wide">
+              <label class="label" for="imageUrl">Image URL</label>
+              <input id="imageUrl" class="input" type="url" />
+            </div>
+          </div>
+
+          <div class="form__actions">
+            <input type="hidden" id="editingId" />
+            <button class="btn" type="submit" id="saveBtn">Save Item</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="h2">Items</h2>
+        <div class="table">
+          <div class="table__head">
+            <div>Name</div>
+            <div>Category</div>
+            <div>Date</div>
+            <div>Location</div>
+            <div>Status</div>
+            <div>Actions</div>
+          </div>
+          <div id="adminList" class="table__body">
+            <!-- Admin item rows injected by script -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

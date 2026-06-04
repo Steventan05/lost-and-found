@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost N Found</title>
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap)" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="app">
+  <header class="topbar">
+    <div class="topbar__left">
+      <div class="logo">Lost<span class="amp">N</span>Found</div>
+      <nav class="nav">
+        <a class="nav__link nav__link--active" href="./index.html">Home</a>
+        <a class="nav__link" href="./admin.html" title="Admins only">Admin</a>
+      </nav>
+    </div>
+    <div class="topbar__right">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input id="searchInput" class="search__input" type="search" placeholder="Search items, locations..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters section">
+      <div class="chips" id="categoryChips">
+        <button class="chip chip--active" data-category="All">All</button>
+        <button class="chip" data-category="Electronics">Electronics</button>
+        <button class="chip" data-category="Accessories">Accessories</button>
+        <button class="chip" data-category="Documents">Documents</button>
+        <button class="chip" data-category="Clothing">Clothing</button>
+        <button class="chip" data-category="Other">Other</button>
+      </div>
+      <div class="sort">
+        <label class="label" for="statusFilter">Status</label>
+        <select id="statusFilter" class="select">
+          <option value="Any">Any</option>
+          <option value="Available">Available</option>
+          <option value="Claimed">Claimed</option>
+        </select>
+        <label class="label" for="sortBy">Sort</label>
+        <select id="sortBy" class="select">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid" id="itemsGrid">
+      <!-- Cards injected by script -->
+    </section>
+
+    <section class="empty" id="emptyState" hidden>
+      <div class="empty__card">
+        <div class="empty__title">No items match your filters</div>
+        <div class="empty__subtitle">Try adjusting the category, status, or search query.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Lost & Found</span>
+    <span class="dot">•</span>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>
